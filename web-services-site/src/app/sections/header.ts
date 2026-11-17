@@ -6,7 +6,7 @@ import { SiteService } from '../site.service';
   template: `
     <header class="site-header">
       <div class="container nav">
-        <a href="#top" class="logo">{{ site.business()?.name ?? 'YourBrand' }}<span>.</span></a>
+        <a href="#top" class="logo">{{ site.business()?.name ?? 'the div-eloper' }}<span>.</span></a>
         <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-controls="nav-links"
                 [attr.aria-expanded]="open()" (click)="open.set(!open())">&#9776;</button>
         <nav id="nav-links" [class.open]="open()" (click)="open.set(false)">
