@@ -1,0 +1,60 @@
+{
+  "business": {
+    "name": "YourBrand",
+    "email": "hello@yourbrand.com",
+    "tagline": "A professional website for your business, at a price you know upfront.",
+    "intro": "I design and build fast, mobile-friendly websites for small businesses, freelancers and individuals. No agency overhead, no surprise invoices."
+  },
+  "services": [
+    { "id": "business", "title": "Business websites", "description": "Clear, credible sites that explain what you do and bring in enquiries." },
+    { "id": "portfolio", "title": "Portfolios", "description": "Show your work well, whether you are a photographer, designer or consultant." },
+    { "id": "store", "title": "Online stores", "description": "Sell products with secure checkout, inventory and shipping set up." },
+    { "id": "landing", "title": "Landing pages", "description": "One focused page built to promote a product, event or campaign." },
+    { "id": "redesign", "title": "Redesigns", "description": "Modernise a slow or outdated site while keeping your content and SEO." },
+    { "id": "maintenance", "title": "Maintenance", "description": "Updates, backups, security checks and content edits each month." }
+  ],
+  "packages": [
+    { "id": "starter", "name": "Starter", "price": 499, "featured": false,
+      "features": ["Single-page website", "Mobile responsive design", "Contact form", "Basic SEO setup", "1 round of revisions"] },
+    { "id": "business", "name": "Business", "price": 1299, "featured": true,
+      "features": ["Up to 6 pages", "Custom design", "Contact form and Google Maps", "SEO and analytics setup", "3 rounds of revisions", "30 days of free support"] },
+    { "id": "store", "name": "Online Store", "price": 2499, "featured": false,
+      "features": ["Up to 50 products", "Secure payments", "Shipping and tax setup", "Order email notifications", "Training session", "60 days of free support"] }
+  ],
+  "estimator": {
+    "currency": "USD",
+    "perExtraPage": 150,
+    "rushSurcharge": 0.25,
+    "types": [
+      { "id": "landing", "label": "Landing page", "base": 400, "includedPages": 1 },
+      { "id": "business", "label": "Business website", "base": 1000, "includedPages": 4 },
+      { "id": "store", "label": "Online store", "base": 2000, "includedPages": 5 }
+    ],
+    "addons": [
+      { "id": "copy", "label": "Copywriting", "price": 300 },
+      { "id": "seo", "label": "Advanced SEO", "price": 250 },
+      { "id": "blog", "label": "Blog setup", "price": 200 },
+      { "id": "booking", "label": "Online booking", "price": 350 },
+      { "id": "multilang", "label": "Second language", "price": 300 }
+    ]
+  },
+  "process": [
+    { "title": "Tell me what you need", "text": "Send a message and we agree on scope and price." },
+    { "title": "Design", "text": "You see a preview and give feedback." },
+    { "title": "Build", "text": "I develop the site and add your content." },
+    { "title": "Launch", "text": "I connect your domain, go live and hand everything over." }
+  ],
+  "projects": [
+    { "id": 1, "title": "Local Bakery", "description": "Business site with online ordering.", "tag": "Business" },
+    { "id": 2, "title": "Photographer Portfolio", "description": "Fast gallery with booking form.", "tag": "Portfolio" },
+    { "id": 3, "title": "Fitness Studio", "description": "Class schedule and membership sign-up.", "tag": "Business" },
+    { "id": 4, "title": "Handmade Goods Shop", "description": "Store with 40 products and card payments.", "tag": "Store" }
+  ],
+  "faq": [
+    { "q": "How long does a project take?", "a": "Starter sites usually take about a week. Business sites take 2 to 3 weeks and stores 3 to 5 weeks, depending on how quickly I receive content and feedback." },
+    { "q": "Do I own the website?", "a": "Yes. Once the final payment is made, the code, design and content are yours." },
+    { "q": "How do payments work?", "a": "50% upfront to start and 50% on completion, before launch." },
+    { "q": "Do I need hosting and a domain?", "a": "You need both. I can recommend affordable providers and set everything up for you." },
+    { "q": "Can you update the site later?", "a": "Yes, either as one-off jobs or through a monthly maintenance plan." }
+  ]
+}
