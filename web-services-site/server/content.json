@@ -51,7 +51,8 @@
       "description": "Multi-page website for a recycling company that buys, collects and bales recyclables and supplies manufacturers.",
       "tag": "Business",
       "status": "Completed",
-      "url": "/work/circular-green/",
+      "url": "https://circular-green-website.onrender.com",
+      "image": "/images/circular-green-preview.svg",
       "highlights": ["7 pages", "Searchable materials guide", "Online collection requests"]
     },
     { "id": 1, "title": "Local Bakery", "description": "Business site with online ordering.", "tag": "Business", "status": "Sample" },

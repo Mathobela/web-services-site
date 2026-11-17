@@ -17,8 +17,12 @@ import { SiteService } from '../site.service';
         <div class="grid grid-3">
           @for (p of visible(); track p.id) {
             <article class="card work" [class.completed]="p.status === 'Completed'">
-              @if (p.url) {
-                <a class="thumb thumb-live" [href]="p.url" [attr.aria-label]="'Open the ' + p.title + ' website'">
+              @if (p.url && p.image) {
+                <a class="thumb thumb-image" [href]="p.url" [attr.aria-label]="'Go to the ' + p.title + ' website'">
+                  <img [src]="p.image" [alt]="'Preview of the ' + p.title + ' website'" loading="lazy" width="640" height="400">
+                </a>
+              } @else if (p.url) {
+                <a class="thumb thumb-live" [href]="p.url" [attr.aria-label]="'Go to the ' + p.title + ' website'">
                   <span>{{ p.title }}</span>
                 </a>
               } @else {

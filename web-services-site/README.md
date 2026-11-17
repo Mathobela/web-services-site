@@ -1,50 +1,36 @@
 # Web services site (Angular)
 
-Two Angular 21 apps (standalone components, signals, reactive forms) served by one small dependency-free Node server.
+Angular 21 frontend (standalone components, signals, reactive forms) plus a small dependency-free Node API.
 
-| App | URL | Source | Content |
-|---|---|---|---|
-| Portfolio and services site | `/` | `src/` | `server/content.json` |
-| Circular Green (client site) | `/work/circular-green/` | `projects/circular-green/` | `server/clients/circular-green.json` |
+```
+server/server.mjs     API and static file server (GET /api/content, POST /api/quotes, GET /api/quotes)
+server/content.json   all editable content: brand, services, packages, estimator prices, projects, FAQ
+src/app/              Angular app (one component per page section in sections/)
+```
 
-## API
-
-| Endpoint | Purpose |
-|---|---|
-| `GET /api/content` | Portfolio content |
-| `POST /api/quotes` | Quote request from the portfolio site |
-| `GET /api/quotes` | List quote requests (needs `ADMIN_TOKEN`) |
-| `GET /api/circular-green/content` | Circular Green content |
-| `POST /api/circular-green/requests` | Collection or contact request |
-| `GET /api/circular-green/requests` | List Circular Green requests (needs `ADMIN_TOKEN`) |
-
-## Run in development
+## Run in development (two terminals)
 
 ```bash
 npm install
-npm run api        # API on http://localhost:3000
-npm start          # portfolio on http://localhost:4200
-npm run start:cg   # Circular Green on http://localhost:4201/work/circular-green/
+npm run api      # API on http://localhost:3000
+npm start        # Angular dev server on http://localhost:4200, proxies /api to :3000
 ```
 
 ## Run in production
 
 ```bash
 npm install
-ADMIN_TOKEN=choose-a-long-secret npm run serve:prod   # builds both apps, serves everything on :3000
+ADMIN_TOKEN=choose-a-long-secret npm run serve:prod   # builds, then serves app + API on :3000
 ```
 
-Environment variables: `PORT` (default 3000), `ADMIN_TOKEN` (enables reading requests), `DATA_DIR` (where request JSON files are stored).
+Environment variables: `PORT` (default 3000), `ADMIN_TOKEN` (enables reading quotes), `DATA_DIR` (where `quotes.json` is stored).
 
-## Reading requests
+## Reading quote requests
 
 ```bash
-curl -H "Authorization: Bearer $ADMIN_TOKEN" https://<host>/api/quotes
-curl -H "Authorization: Bearer $ADMIN_TOKEN" https://<host>/api/circular-green/requests
+curl -H "Authorization: Bearer $ADMIN_TOKEN" http://localhost:3000/api/quotes
 ```
 
-## Editing content
+## Customising
 
-Edit the JSON files in `server/`. They are read on every request, so no rebuild is needed.
-
-Circular Green placeholders to replace in `server/clients/circular-green.json`: phone, WhatsApp, email, address, hours and service areas. The materials, products and services were inferred from the client's internal app and must be confirmed with the client.
+Edit `server/content.json` (no rebuild needed, restart not needed either; it is read on each request). Change the brand name in `src/index.html` for the static page title.

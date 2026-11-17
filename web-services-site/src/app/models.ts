@@ -18,6 +18,7 @@ export interface Project {
   tag: string;
   status?: 'Completed' | 'Sample';
   url?: string;
+  image?: string;
   highlights?: string[];
 }
 export interface Faq { q: string; a: string; }
