@@ -11,7 +11,15 @@ export interface EstimatorConfig {
   addons: Addon[];
 }
 export interface Step { title: string; text: string; }
-export interface Project { id: number; title: string; description: string; tag: string; }
+export interface Project {
+  id: number;
+  title: string;
+  description: string;
+  tag: string;
+  status?: 'Completed' | 'Sample';
+  url?: string;
+  highlights?: string[];
+}
 export interface Faq { q: string; a: string; }
 
 export interface SiteContent {

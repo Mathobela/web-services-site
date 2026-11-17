@@ -34,4 +34,11 @@
 
 - [ ] 10. Deploy to a host that runs Node (Render, Railway, Fly.io, a VPS); set `ADMIN_TOKEN` and a persistent `DATA_DIR`; add a custom domain with HTTPS
 
+- [x] 12. Circular Green client site (`projects/circular-green/`, served at `/work/circular-green/`)
+  - [x] 12.1 API: content endpoint, collection/contact requests with validation, admin listing
+  - [x] 12.2 Pages: Home, About, Services (with supply table), Materials (search and filter), Sell (collection request), FAQ, Contact, 404
+  - [x] 12.3 Listed in the portfolio as a Completed project with a link
+  - [ ] 12.4 Replace placeholder contact details, hours and areas; confirm materials and services with the client
+  - [ ] 12.5 Add logo and photos from the client
+
 - [ ] 11. Optional: unit tests for the estimator and form, testimonials, blog, admin page for quotes

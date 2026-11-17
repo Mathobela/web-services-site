@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "ng serve",
+    "start": "ng serve web-services",
+    "start:cg": "ng serve circular-green",
     "api": "node server/server.mjs",
-    "build": "ng build",
+    "build": "ng build web-services && ng build circular-green",
     "serve:prod": "npm run build && node server/server.mjs"
   },
   "dependencies": {
@@ -14,6 +15,7 @@
     "@angular/core": "^21.0.0",
     "@angular/forms": "^21.0.0",
     "@angular/platform-browser": "^21.0.0",
+    "@angular/router": "^21.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

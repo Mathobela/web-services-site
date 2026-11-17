@@ -12,6 +12,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "outputPath": "dist/web-services",
             "browser": "src/main.ts",
             "index": "src/index.html",
             "tsConfig": "tsconfig.app.json",
@@ -40,6 +41,50 @@
           "configurations": {
             "production": { "buildTarget": "web-services:build:production" },
             "development": { "buildTarget": "web-services:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "circular-green": {
+      "projectType": "application",
+      "root": "projects/circular-green",
+      "sourceRoot": "projects/circular-green/src",
+      "prefix": "cg",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/circular-green",
+            "baseHref": "/work/circular-green/",
+            "browser": "projects/circular-green/src/main.ts",
+            "index": "projects/circular-green/src/index.html",
+            "tsConfig": "projects/circular-green/tsconfig.app.json",
+            "assets": [{ "glob": "**/*", "input": "projects/circular-green/public" }],
+            "styles": ["projects/circular-green/src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all",
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ]
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "proxyConfig": "proxy.conf.json", "port": 4201 },
+          "configurations": {
+            "production": { "buildTarget": "circular-green:build:production" },
+            "development": { "buildTarget": "circular-green:build:development" }
           },
           "defaultConfiguration": "development"
         }

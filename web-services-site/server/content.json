@@ -45,10 +45,19 @@
     { "title": "Launch", "text": "I connect your domain, go live and hand everything over." }
   ],
   "projects": [
-    { "id": 1, "title": "Local Bakery", "description": "Business site with online ordering.", "tag": "Business" },
-    { "id": 2, "title": "Photographer Portfolio", "description": "Fast gallery with booking form.", "tag": "Portfolio" },
-    { "id": 3, "title": "Fitness Studio", "description": "Class schedule and membership sign-up.", "tag": "Business" },
-    { "id": 4, "title": "Handmade Goods Shop", "description": "Store with 40 products and card payments.", "tag": "Store" }
+    {
+      "id": 5,
+      "title": "Circular Green",
+      "description": "Multi-page website for a recycling company that buys, collects and bales recyclables and supplies manufacturers.",
+      "tag": "Business",
+      "status": "Completed",
+      "url": "/work/circular-green/",
+      "highlights": ["7 pages", "Searchable materials guide", "Online collection requests"]
+    },
+    { "id": 1, "title": "Local Bakery", "description": "Business site with online ordering.", "tag": "Business", "status": "Sample" },
+    { "id": 2, "title": "Photographer Portfolio", "description": "Fast gallery with booking form.", "tag": "Portfolio", "status": "Sample" },
+    { "id": 3, "title": "Fitness Studio", "description": "Class schedule and membership sign-up.", "tag": "Business", "status": "Sample" },
+    { "id": 4, "title": "Handmade Goods Shop", "description": "Store with 40 products and card payments.", "tag": "Store", "status": "Sample" }
   ],
   "faq": [
     { "q": "How long does a project take?", "a": "Starter sites usually take about a week. Business sites take 2 to 3 weeks and stores 3 to 5 weeks, depending on how quickly I receive content and feedback." },
