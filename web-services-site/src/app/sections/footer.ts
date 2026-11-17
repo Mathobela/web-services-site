@@ -6,7 +6,7 @@ import { SiteService } from '../site.service';
   template: `
     <footer class="site-footer">
       <div class="container">
-        <p>&copy; {{ year }} {{ site.business()?.name ?? 'YourBrand' }}. All rights reserved.</p>
+        <p>&copy; {{ year }} {{ site.business()?.name ?? 'the div-eloper' }}. All rights reserved.</p>
         @if (site.business(); as b) {
           <p><a [href]="'mailto:' + b.email">{{ b.email }}</a></p>
         }

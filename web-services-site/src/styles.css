@@ -204,3 +204,10 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .thumb-image { padding: 0; overflow: hidden; background: #f1ebe7; transition: transform 0.15s; }
 .thumb-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .thumb-image:hover { transform: scale(1.02); }
+
+/* Pricing groups */
+.price-group { font-size: 1.15rem; margin: 2.2rem 0 0; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.price-group + .grid { margin-top: 1rem; }
+.price-name { font-size: 1.15rem; margin: 0; }
+.price .amount { font-size: 2rem; }
+.price .from { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }

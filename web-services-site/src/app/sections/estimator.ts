@@ -27,7 +27,7 @@ import { SiteService } from '../site.service';
               <label for="est-pages">Number of pages: <strong>{{ pages() }}</strong></label>
               <input id="est-pages" type="range" min="1" max="20" [value]="pages()" (input)="onPages($event)">
               <small>{{ selectedType()?.includedPages }} included. Extra pages are
-                {{ cfg.perExtraPage | currency: cfg.currency : 'symbol' : '1.0-0' }} each.</small>
+                {{ cfg.perExtraPage | currency: cfg.currency : 'symbol-narrow' : '1.0-0' }} each.</small>
             </div>
 
             <fieldset class="field">
@@ -35,7 +35,7 @@ import { SiteService } from '../site.service';
               @for (a of cfg.addons; track a.id) {
                 <label class="check">
                   <input type="checkbox" [checked]="addons().has(a.id)" (change)="toggleAddon(a.id)">
-                  {{ a.label }} (+{{ a.price | currency: cfg.currency : 'symbol' : '1.0-0' }})
+                  {{ a.label }} (+{{ a.price | currency: cfg.currency : 'symbol-narrow' : '1.0-0' }})
                 </label>
               }
             </fieldset>
@@ -47,7 +47,7 @@ import { SiteService } from '../site.service';
 
             <div class="result" role="status" aria-live="polite">
               <span>Estimated price</span>
-              <strong>{{ total() | currency: cfg.currency : 'symbol' : '1.0-0' }}</strong>
+              <strong>{{ total() | currency: cfg.currency : 'symbol-narrow' : '1.0-0' }}</strong>
             </div>
             <button type="button" class="btn" (click)="request()">Request this quote</button>
           </div>

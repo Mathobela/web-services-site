@@ -39,7 +39,7 @@ type FormState = 'idle' | 'sending' | 'sent' | 'error';
               </select>
             </label>
             @if (site.selectedEstimate(); as est) {
-              <p class="hint">Your estimate of {{ est | currency: 'USD' : 'symbol' : '1.0-0' }} will be included.</p>
+              <p class="hint">Your estimate of {{ est | currency: 'ZAR' : 'symbol-narrow' : '1.0-0' }} will be included.</p>
             }
             <label>Project details
               <textarea rows="5" formControlName="message" [attr.aria-invalid]="invalid('message')"></textarea>

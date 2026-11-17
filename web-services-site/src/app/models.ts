@@ -1,6 +1,15 @@
 export interface Business { name: string; email: string; tagline: string; intro: string; }
 export interface Service { id: string; title: string; description: string; }
-export interface Pkg { id: string; name: string; price: number; featured: boolean; features: string[]; }
+export interface Pkg {
+  id: string;
+  name: string;
+  price: number;
+  /** true when the price is a starting price ("From R…") */
+  from: boolean;
+  group: string;
+  featured: boolean;
+  features: string[];
+}
 export interface ProjectType { id: string; label: string; base: number; includedPages: number; }
 export interface Addon { id: string; label: string; price: number; }
 export interface EstimatorConfig {
