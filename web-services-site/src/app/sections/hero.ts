@@ -15,7 +15,7 @@ import { SiteService } from '../site.service';
             <a href="#pricing" class="btn btn-outline">See pricing</a>
           </div>
           <ul class="trust">
-            <li>Fixed prices</li>
+            <li>Clear starting prices</li>
             <li>Mobile-first</li>
             <li>You own everything</li>
           </ul>
