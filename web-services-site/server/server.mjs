@@ -148,7 +148,10 @@ async function handleStatic(req, res, url) {
   try {
     const data = await readFile(file);
     const ext = path.extname(file).toLowerCase();
-    const cache = ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable';
+    // Only Angular's content-hashed build files (e.g. main-7HOLQXS4.js) can be cached forever.
+    // robots.txt, sitemap.xml, images and other public files keep their names, so cache them briefly.
+    const hashed = /-[A-Za-z0-9]{8,}\.(js|css|woff2?)$/.test(path.basename(file));
+    const cache = ext === '.html' ? 'no-cache' : hashed ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
     send(res, 200, req.method === 'HEAD' ? undefined : data, { 'Content-Type': MIME[ext] ?? 'application/octet-stream', 'Cache-Control': cache });
   } catch {
     send(res, 404, 'Not found. Build the Angular app first: npm run build');
