@@ -3,3 +3,8 @@ dist/
 .angular/
 out-tsc/
 server/data/
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+!.env.example
