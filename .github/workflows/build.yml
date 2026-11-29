@@ -1,0 +1,22 @@
+# Builds the site on every push and pull request, so build errors show up before deploying.
+name: build
+on:
+  push:
+    branches: [main, fix-build]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web-services-site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node -v && npm -v
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: ls -la dist/web-services/browser
