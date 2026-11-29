@@ -3,4 +3,4 @@ Allow: /
 Allow: /api/content
 Disallow: /api/
 
-Sitemap: https://web-services-site.onrender.com/sitemap.xml
+Sitemap: https://mpmacademiccentre.co.za/sitemap.xml
