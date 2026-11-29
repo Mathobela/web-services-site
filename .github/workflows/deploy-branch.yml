@@ -1,6 +1,6 @@
 # Builds the site and publishes a ready-to-run copy to the `deploy` branch.
 # The deploy branch needs no build step and no npm packages:
-#   startup command: node server/server.mjs
+#   build command: npm install && npm run build   startup command: node server.js
 name: deploy-branch
 on:
   push:
@@ -37,29 +37,60 @@ jobs:
             "name": "the-div-eloper-site",
             "version": "1.0.0",
             "private": true,
-            "description": "Prebuilt site. No dependencies and no build step needed.",
-            "main": "server/server.mjs",
-            "scripts": { "start": "node server/server.mjs", "build": "echo \"Already built\"" },
+            "description": "Prebuilt site. No dependencies to install.",
+            "main": "server.js",
+            "scripts": {
+              "build": "node scripts/check-build.js",
+              "start": "node server.js"
+            },
             "engines": { "node": ">=18" }
           }
           JSON
+          # CommonJS entry point: works with `node server.js`, `npm start` and cPanel/Passenger,
+          # which loads the startup file with require() and cannot start an .mjs file directly.
+          cat > $OUT/server.js <<'JS'
+          'use strict';
+          import('./server/server.mjs')
+            .then(({ server }) => {
+              const port = process.env.PORT || 3000;
+              server.listen(port, () => console.log(`Server listening on port ${port}`));
+            })
+            .catch((err) => {
+              console.error('Failed to start server:', err);
+              process.exit(1);
+            });
+          JS
+          # "Build" only verifies the prebuilt files exist, so any build command that runs it succeeds.
+          mkdir -p $OUT/scripts
+          cat > $OUT/scripts/check-build.js <<'JS'
+          'use strict';
+          const fs = require('fs');
+          const path = require('path');
+          const required = ['dist/web-services/browser/index.html', 'server/server.mjs', 'server/content.json'];
+          const missing = required.filter((f) => !fs.existsSync(path.join(__dirname, '..', f)));
+          if (missing.length) {
+            console.error('Missing prebuilt files:', missing.join(', '));
+            process.exit(1);
+          }
+          console.log('Prebuilt site is ready in dist/web-services/browser');
+          JS
           printf 'node_modules/\nserver/data/\n.env\n.env.*\n' > $OUT/.gitignore
           cat > $OUT/README.md <<EOF
           # Deploy build (generated)
 
           Do not edit. Generated from \`${GITHUB_SHA}\` by .github/workflows/deploy-branch.yml.
 
-          - Build command: none (or \`npm install\`, which installs nothing)
-          - Startup command: \`node server/server.mjs\`
+          - Build command: \`npm install && npm run build\` (installs nothing, checks the files)
+          - Startup command: \`node server.js\` (or \`npm start\`)
           - Output directory: \`dist/web-services/browser\`
           EOF
           # Lockfile so hosts that run `npm ci` succeed (there are no dependencies to install).
-          (cd $OUT && npm install --package-lock-only --no-audit --no-fund && npm ci --no-audit --no-fund)
+          (cd $OUT && npm install --package-lock-only --no-audit --no-fund && npm ci --no-audit --no-fund && npm run build)
           ls -R $OUT | head -40
       - name: Smoke test
         run: |
           cd $RUNNER_TEMP/deploy
-          PORT=3999 DATA_DIR=$RUNNER_TEMP/data node server/server.mjs & P=$!
+          PORT=3999 DATA_DIR=$RUNNER_TEMP/data node server.js & P=$!
           sleep 2
           for u in / /robots.txt /sitemap.xml /api/content; do
             code=$(curl -s -o /dev/null -w '%{http_code}' localhost:3999$u); echo "$u $code"
