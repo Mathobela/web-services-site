@@ -3,4 +3,4 @@ Allow: /
 Allow: /api/content
 Disallow: /api/
 
-Sitemap: https://mpmacademiccentre.co.za/sitemap.xml
+Sitemap: https://div-eloper.mpmacademiccentre.co.za/sitemap.xml
