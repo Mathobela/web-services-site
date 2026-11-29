@@ -23,7 +23,7 @@ jobs:
       - name: Build
         working-directory: web-services-site
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run build
       - name: Assemble deploy folder
         run: |
@@ -53,6 +53,8 @@ jobs:
           - Startup command: \`node server/server.mjs\`
           - Output directory: \`dist/web-services/browser\`
           EOF
+          # Lockfile so hosts that run `npm ci` succeed (there are no dependencies to install).
+          (cd $OUT && npm install --package-lock-only --no-audit --no-fund && npm ci --no-audit --no-fund)
           ls -R $OUT | head -40
       - name: Smoke test
         run: |
