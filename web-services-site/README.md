@@ -15,7 +15,7 @@ src/app/              Angular app (one component per page section in sections/)
 ```bash
 npm install
 npm run api      # API on http://localhost:3000
-npm start        # Angular dev server on http://localhost:4200, proxies /api to :3000
+npm run dev      # Angular dev server on http://localhost:4200, proxies /api to :3000
 ```
 
 ## Run in production
@@ -36,3 +36,14 @@ curl -H "Authorization: Bearer $ADMIN_TOKEN" http://localhost:3000/api/quotes
 ## Customising
 
 Edit `server/content.json` (no rebuild needed, restart not needed either; it is read on each request). Change the brand name in `src/index.html` for the static page title.
+
+## Deploying on a host that builds from `main` (e.g. CyberCircuit)
+
+| Setting | Value |
+|---|---|
+| Application path | `web-services-site` |
+| Build command | `npm ci --include=dev && npm run build` |
+| Startup command | `node server.js` (or `npm start`) |
+| Output directory | `dist/web-services/browser` |
+
+Requires Node 20.19+ or 22.12+ for the build. `--include=dev` is needed because the Angular build tools are dev dependencies.
