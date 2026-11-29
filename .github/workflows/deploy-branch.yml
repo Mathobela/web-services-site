@@ -4,7 +4,7 @@
 name: deploy-branch
 on:
   push:
-    branches: [main, deploy-entry-server-js]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
