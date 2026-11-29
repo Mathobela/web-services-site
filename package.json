@@ -1,0 +1,12 @@
+{
+  "name": "the-div-eloper-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prebuilt site. No dependencies to install.",
+  "main": "server.js",
+  "scripts": {
+    "build": "node scripts/check-build.js",
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" }
+}

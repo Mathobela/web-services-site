@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /api/content
+Disallow: /api/
+
+Sitemap: https://mpmacademiccentre.co.za/sitemap.xml

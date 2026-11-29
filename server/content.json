@@ -1,0 +1,324 @@
+{
+  "business": {
+    "name": "the div-eloper",
+    "email": "mathobela.mawasha@outlook.com",
+    "tagline": "A professional website for your business, at a price you know upfront.",
+    "intro": "I design and build fast, mobile-friendly websites and web systems for small businesses, freelancers and individuals in South Africa. No agency overhead, no surprise invoices."
+  },
+  "services": [
+    {
+      "id": "business",
+      "title": "Business websites",
+      "description": "Clear, credible sites that explain what you do and bring in enquiries."
+    },
+    {
+      "id": "landing",
+      "title": "Single-page websites",
+      "description": "One focused page to promote your business, a product or an event."
+    },
+    {
+      "id": "store",
+      "title": "E-commerce websites",
+      "description": "Sell online with product pages, secure checkout and order notifications."
+    },
+    {
+      "id": "booking",
+      "title": "Booking systems",
+      "description": "Let clients book appointments or services online, any time."
+    },
+    {
+      "id": "portal",
+      "title": "Client portals",
+      "description": "A secure login area where your clients can view documents, orders or progress."
+    },
+    {
+      "id": "webapp",
+      "title": "Custom web applications",
+      "description": "Software built around how your business works, in the browser."
+    },
+    {
+      "id": "redesign",
+      "title": "Redesigns",
+      "description": "Modernise a slow or outdated site while keeping your content and SEO."
+    },
+    {
+      "id": "maintenance",
+      "title": "Maintenance",
+      "description": "Updates, backups, security checks and content edits after launch."
+    }
+  ],
+  "packages": [
+    {
+      "id": "single",
+      "name": "Single-page website",
+      "price": 2000,
+      "from": false,
+      "group": "Websites",
+      "featured": false,
+      "features": [
+        "One scrolling page",
+        "Mobile responsive design",
+        "Contact form",
+        "Basic SEO setup"
+      ]
+    },
+    {
+      "id": "three",
+      "name": "3-page website",
+      "price": 4500,
+      "from": false,
+      "group": "Websites",
+      "featured": false,
+      "features": [
+        "Up to 3 pages",
+        "Mobile responsive design",
+        "Contact form",
+        "Basic SEO setup"
+      ]
+    },
+    {
+      "id": "five",
+      "name": "5-page website",
+      "price": 7500,
+      "from": false,
+      "group": "Websites",
+      "featured": true,
+      "features": [
+        "Up to 5 pages",
+        "Custom design",
+        "Contact form and Google Maps",
+        "SEO and analytics setup"
+      ]
+    },
+    {
+      "id": "eight",
+      "name": "8-page website",
+      "price": 12000,
+      "from": false,
+      "group": "Websites",
+      "featured": false,
+      "features": [
+        "Up to 8 pages",
+        "Custom design",
+        "Contact form and Google Maps",
+        "SEO and analytics setup"
+      ]
+    },
+    {
+      "id": "ten",
+      "name": "10+ page website",
+      "price": 15000,
+      "from": true,
+      "group": "Websites",
+      "featured": false,
+      "features": [
+        "10 pages or more",
+        "Custom design",
+        "Content structure planning",
+        "SEO and analytics setup"
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce website",
+      "price": 17000,
+      "from": true,
+      "group": "Systems and apps",
+      "featured": false,
+      "features": [
+        "Product catalogue",
+        "Secure online payments",
+        "Order email notifications",
+        "Training on managing products"
+      ]
+    },
+    {
+      "id": "booking",
+      "name": "Booking system",
+      "price": 19000,
+      "from": true,
+      "group": "Systems and apps",
+      "featured": false,
+      "features": [
+        "Online appointment booking",
+        "Availability calendar",
+        "Email confirmations"
+      ]
+    },
+    {
+      "id": "portal",
+      "name": "Client portal",
+      "price": 22000,
+      "from": true,
+      "group": "Systems and apps",
+      "featured": false,
+      "features": [
+        "Secure client login",
+        "Shared documents and updates",
+        "Admin area for you"
+      ]
+    },
+    {
+      "id": "webapp",
+      "name": "Custom web application",
+      "price": 27000,
+      "from": true,
+      "group": "Systems and apps",
+      "featured": false,
+      "features": [
+        "Built around your workflow",
+        "User accounts and roles",
+        "Scoped and quoted after a planning session"
+      ]
+    }
+  ],
+  "estimator": {
+    "currency": "ZAR",
+    "perExtraPage": 1500,
+    "rushSurcharge": 0.25,
+    "types": [
+      {
+        "id": "website",
+        "label": "Multi-page website",
+        "base": 4500,
+        "includedPages": 3
+      },
+      {
+        "id": "single",
+        "label": "Single-page website",
+        "base": 2000,
+        "includedPages": 1
+      },
+      {
+        "id": "ecommerce",
+        "label": "E-commerce website",
+        "base": 17000,
+        "includedPages": 5
+      },
+      {
+        "id": "booking",
+        "label": "Booking system",
+        "base": 19000,
+        "includedPages": 5
+      },
+      {
+        "id": "portal",
+        "label": "Client portal",
+        "base": 22000,
+        "includedPages": 5
+      },
+      {
+        "id": "webapp",
+        "label": "Custom web application",
+        "base": 27000,
+        "includedPages": 5
+      }
+    ],
+    "addons": [
+      {
+        "id": "copy",
+        "label": "Copywriting",
+        "price": 2000
+      },
+      {
+        "id": "seo",
+        "label": "Advanced SEO",
+        "price": 2500
+      },
+      {
+        "id": "blog",
+        "label": "Blog setup",
+        "price": 1500
+      },
+      {
+        "id": "multilang",
+        "label": "Second language",
+        "price": 2500
+      }
+    ]
+  },
+  "process": [
+    {
+      "title": "Tell me what you need",
+      "text": "Send a message and we agree on scope and price."
+    },
+    {
+      "title": "Design",
+      "text": "You see a preview and give feedback."
+    },
+    {
+      "title": "Build",
+      "text": "I develop the site and add your content."
+    },
+    {
+      "title": "Launch",
+      "text": "I connect your domain, go live and hand everything over."
+    }
+  ],
+  "projects": [
+    {
+      "id": 5,
+      "title": "Circular Green",
+      "description": "Multi-page website for a recycling company that buys, collects and bales recyclables and supplies manufacturers.",
+      "tag": "Business",
+      "status": "Completed",
+      "url": "https://circular-green-website.onrender.com",
+      "image": "/images/circular-green-preview.svg",
+      "highlights": [
+        "7 pages",
+        "Searchable materials guide",
+        "Online collection requests"
+      ]
+    },
+    {
+      "id": 1,
+      "title": "Local Bakery",
+      "description": "Business site with online ordering.",
+      "tag": "Business",
+      "status": "Sample"
+    },
+    {
+      "id": 2,
+      "title": "Photographer Portfolio",
+      "description": "Fast gallery with booking form.",
+      "tag": "Portfolio",
+      "status": "Sample"
+    },
+    {
+      "id": 3,
+      "title": "Fitness Studio",
+      "description": "Class schedule and membership sign-up.",
+      "tag": "Business",
+      "status": "Sample"
+    },
+    {
+      "id": 4,
+      "title": "Handmade Goods Shop",
+      "description": "Store with 40 products and card payments.",
+      "tag": "Store",
+      "status": "Sample"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does a project take?",
+      "a": "A single-page website usually takes about a week. Multi-page websites take 2 to 4 weeks, and e-commerce sites, booking systems and web applications take longer depending on the features. Timelines also depend on how quickly I receive content and feedback."
+    },
+    {
+      "q": "Do I own the website?",
+      "a": "Yes. Once the final payment is made, the code, design and content are yours."
+    },
+    {
+      "q": "How do payments work?",
+      "a": "50% upfront to start and 50% on completion, before launch."
+    },
+    {
+      "q": "Do I need hosting and a domain?",
+      "a": "You need both. I can recommend affordable providers and set everything up for you."
+    },
+    {
+      "q": "Can you update the site later?",
+      "a": "Yes, either as one-off jobs or through a monthly maintenance plan."
+    }
+  ]
+}
