@@ -1,2 +1,7 @@
 .kiro/settings/
 circular-green-website/
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+!.env.example
