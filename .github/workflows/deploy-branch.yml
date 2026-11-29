@@ -1,0 +1,75 @@
+# Builds the site and publishes a ready-to-run copy to the `deploy` branch.
+# The deploy branch needs no build step and no npm packages:
+#   startup command: node server/server.mjs
+name: deploy-branch
+on:
+  push:
+    branches: [main, prebuilt-deploy]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-branch
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        working-directory: web-services-site
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Assemble deploy folder
+        run: |
+          set -e
+          OUT=$RUNNER_TEMP/deploy
+          mkdir -p $OUT/server $OUT/dist/web-services
+          cp web-services-site/server/server.mjs web-services-site/server/content.json $OUT/server/
+          cp -r web-services-site/dist/web-services/browser $OUT/dist/web-services/
+          cat > $OUT/package.json <<'JSON'
+          {
+            "name": "the-div-eloper-site",
+            "version": "1.0.0",
+            "private": true,
+            "description": "Prebuilt site. No dependencies and no build step needed.",
+            "main": "server/server.mjs",
+            "scripts": { "start": "node server/server.mjs", "build": "echo \"Already built\"" },
+            "engines": { "node": ">=18" }
+          }
+          JSON
+          printf 'node_modules/\nserver/data/\n.env\n.env.*\n' > $OUT/.gitignore
+          cat > $OUT/README.md <<EOF
+          # Deploy build (generated)
+
+          Do not edit. Generated from \`${GITHUB_SHA}\` by .github/workflows/deploy-branch.yml.
+
+          - Build command: none (or \`npm install\`, which installs nothing)
+          - Startup command: \`node server/server.mjs\`
+          - Output directory: \`dist/web-services/browser\`
+          EOF
+          ls -R $OUT | head -40
+      - name: Smoke test
+        run: |
+          cd $RUNNER_TEMP/deploy
+          PORT=3999 DATA_DIR=$RUNNER_TEMP/data node server/server.mjs & P=$!
+          sleep 2
+          for u in / /robots.txt /sitemap.xml /api/content; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' localhost:3999$u); echo "$u $code"
+            [ "$code" = 200 ] || { kill $P; exit 1; }
+          done
+          kill $P
+      - name: Push to deploy branch
+        run: |
+          cd $RUNNER_TEMP/deploy
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" deploy
