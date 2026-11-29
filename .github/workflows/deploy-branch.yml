@@ -4,7 +4,7 @@
 name: deploy-branch
 on:
   push:
-    branches: [main, prebuilt-deploy]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
