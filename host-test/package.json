@@ -1,0 +1,11 @@
+{
+  "name": "host-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smallest possible Node app, to check whether the host can build and run anything.",
+  "main": "server.js",
+  "scripts": {
+    "build": "node -e \"console.log('build ok')\"",
+    "start": "node server.js"
+  }
+}
