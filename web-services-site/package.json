@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "ng serve",
+    "dev": "ng serve",
+    "start": "node server.js",
     "api": "node server/server.mjs",
     "build": "ng build",
-    "serve:prod": "npm run build && node server/server.mjs"
+    "serve:prod": "npm run build && node server.js"
   },
   "dependencies": {
     "@angular/common": "^21.0.0",
@@ -22,5 +23,9 @@
     "@angular/cli": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
     "typescript": "~5.9.2"
+  },
+  "main": "server.js",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

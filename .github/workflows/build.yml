@@ -17,6 +17,6 @@ jobs:
         with:
           node-version: 22
       - run: node -v && npm -v
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: ls -la dist/web-services/browser
