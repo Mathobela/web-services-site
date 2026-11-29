@@ -4,7 +4,7 @@
 name: prebuilt
 on:
   push:
-    branches: [main, prebuilt-folder-on-main]
+    branches: [main]
     paths-ignore: ['prebuilt/**']
   workflow_dispatch:
 permissions:
