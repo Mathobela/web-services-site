@@ -1,0 +1,101 @@
+# Builds the site and commits a ready-to-run copy to prebuilt/ on the same branch.
+# Hosts that can't build Angular deploy prebuilt/ with no build step:
+#   application path: prebuilt   build command: npm run build   startup command: node server.js
+name: prebuilt
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['prebuilt/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prebuilt-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        working-directory: web-services-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Assemble prebuilt/
+        run: |
+          set -e
+          OUT=prebuilt
+          rm -rf $OUT
+          mkdir -p $OUT/server $OUT/dist/web-services $OUT/scripts
+          cp web-services-site/server/server.mjs web-services-site/server/content.json $OUT/server/
+          cp web-services-site/server.js $OUT/
+          cp -r web-services-site/dist/web-services/browser $OUT/dist/web-services/
+          cat > $OUT/package.json <<'JSON'
+          {
+            "name": "the-div-eloper-site-prebuilt",
+            "version": "1.0.0",
+            "private": true,
+            "description": "Generated. Prebuilt site with no dependencies to install.",
+            "main": "server.js",
+            "scripts": {
+              "build": "node scripts/check-build.js",
+              "start": "node server.js"
+            },
+            "engines": { "node": ">=18" }
+          }
+          JSON
+          cat > $OUT/scripts/check-build.js <<'JS'
+          'use strict';
+          // "Build" for the prebuilt copy: only checks that the generated files are present.
+          const fs = require('fs');
+          const path = require('path');
+          const required = ['dist/web-services/browser/index.html', 'server/server.mjs', 'server/content.json', 'server.js'];
+          const missing = required.filter((f) => !fs.existsSync(path.join(__dirname, '..', f)));
+          if (missing.length) {
+            console.error('Missing prebuilt files:', missing.join(', '));
+            process.exit(1);
+          }
+          console.log('Prebuilt site is ready in dist/web-services/browser');
+          JS
+          printf 'node_modules/\nserver/data/\n.env\n.env.*\n' > $OUT/.gitignore
+          cat > $OUT/README.md <<'MD'
+          # prebuilt/ (generated, do not edit)
+
+          Created by `.github/workflows/prebuilt.yml` after every push to `main`.
+          Edit the source in `web-services-site/` instead.
+
+          | Setting | Value |
+          |---|---|
+          | Application path | `prebuilt` |
+          | Build command | `npm run build` (or `npm install && npm run build`; nothing is installed) |
+          | Startup command | `node server.js` |
+          | Output directory | `dist/web-services/browser` |
+          MD
+          (cd $OUT && npm install --package-lock-only --no-audit --no-fund && npm ci --no-audit --no-fund && npm run build && rm -rf node_modules)
+      - name: Smoke test
+        working-directory: prebuilt
+        run: |
+          PORT=3999 DATA_DIR=$RUNNER_TEMP/data node server.js & P=$!
+          sleep 2
+          for u in / /robots.txt /sitemap.xml /api/content; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' localhost:3999$u); echo "$u $code"
+            [ "$code" = 200 ] || { kill $P; exit 1; }
+          done
+          kill $P
+      - name: Commit prebuilt/ if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -A prebuilt
+          if git diff --cached --quiet; then echo "prebuilt/ unchanged"; exit 0; fi
+          git commit -q -m "Update prebuilt site from ${GITHUB_SHA::7}"
+          for i in 1 2 3; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          echo "Could not push prebuilt/"; exit 1
