@@ -271,6 +271,20 @@
       ]
     },
     {
+      "id": 6,
+      "title": "MP Mawasha Academic Centre",
+      "description": "A complete registration platform for a Limpopo tutoring centre. Learners apply online, pay by Capitec Pay, PayFast or EFT, and receive their class schedule once an admin approves them. One public site, an admin app and a secure API replace paper forms and manual follow-ups.",
+      "tag": "Education",
+      "status": "Completed",
+      "url": "https://www.mpmacademiccentre.co.za",
+      "image": "/images/mpm-academic-centre-preview.svg",
+      "highlights": [
+        "Online registration, payments and proof of payment",
+        "Admin app with schedule builder and notifications",
+        "Interest tracking for new subjects"
+      ]
+    },
+    {
       "id": 1,
       "title": "Local Bakery",
       "description": "Business site with online ordering.",
