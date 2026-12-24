@@ -7,7 +7,7 @@ import { SiteService } from '../site.service';
     <section id="work" class="section">
       <div class="container">
         <h2>Work</h2>
-        <p class="sub">Completed client projects, plus sample concepts.</p>
+        <p class="sub">Completed client projects, long-term work in progress, plus sample concepts.</p>
         <div class="filters" role="group" aria-label="Filter projects">
           @for (t of tags(); track t) {
             <button type="button" class="chip" [class.active]="t === filter()" [attr.aria-pressed]="t === filter()"
@@ -31,7 +31,7 @@ import { SiteService } from '../site.service';
               <div class="work-head">
                 <h3>{{ p.title }}</h3>
                 @if (p.status) {
-                  <span class="status" [class.status-done]="p.status === 'Completed'">{{ p.status }}</span>
+                  <span class="status" [class.status-done]="p.status === 'Completed'" [class.status-ongoing]="p.status === 'Ongoing'">{{ p.status }}</span>
                 }
               </div>
               <p>{{ p.description }}</p>
@@ -58,12 +58,14 @@ export class Projects {
   protected readonly tags = computed(() => {
     const tags = new Set(this.projects().map((p) => p.tag));
     const hasCompleted = this.projects().some((p) => p.status === 'Completed');
-    return ['All', ...(hasCompleted ? ['Completed'] : []), ...tags];
+    const hasOngoing = this.projects().some((p) => p.status === 'Ongoing');
+    return ['All', ...(hasCompleted ? ['Completed'] : []), ...(hasOngoing ? ['Ongoing'] : []), ...tags];
   });
   protected readonly visible = computed(() => {
     const f = this.filter();
     if (f === 'All') return this.projects();
     if (f === 'Completed') return this.projects().filter((p) => p.status === 'Completed');
+    if (f === 'Ongoing') return this.projects().filter((p) => p.status === 'Ongoing');
     return this.projects().filter((p) => p.tag === f);
   });
 }

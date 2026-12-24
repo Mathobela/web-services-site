@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Preview of the Read With Me app">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#fef9c3"/>
+    </linearGradient>
+  </defs>
+  <!-- browser frame -->
+  <rect width="640" height="400" rx="14" fill="#e5e7eb"/>
+  <circle cx="22" cy="18" r="5" fill="#f87171"/><circle cx="38" cy="18" r="5" fill="#fbbf24"/><circle cx="54" cy="18" r="5" fill="#34d399"/>
+  <rect x="80" y="10" width="300" height="16" rx="8" fill="#fff"/>
+  <text x="92" y="22" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">read-with-me.onrender.com</text>
+  <rect x="8" y="34" width="624" height="358" rx="8" fill="url(#sky)"/>
+  <!-- top pills -->
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#1f2937">
+    <rect x="24" y="48" width="38" height="28" rx="14" fill="#fff"/><text x="43" y="67" text-anchor="middle">🏠</text>
+    <rect x="70" y="48" width="96" height="28" rx="14" fill="#fff"/><text x="118" y="67" text-anchor="middle">🦁 Thandi</text>
+    <rect x="496" y="48" width="64" height="28" rx="14" fill="#fff"/><text x="528" y="67" text-anchor="middle">⭐ 24</text>
+    <rect x="568" y="48" width="48" height="28" rx="14" fill="#fff"/><text x="592" y="67" text-anchor="middle">⚙</text>
+  </g>
+  <text x="320" y="116" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#1f2937" text-anchor="middle">What do you want to do?</text>
+  <!-- big buttons -->
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-weight="800">
+    <rect x="40" y="140" width="170" height="110" rx="22" fill="#f97316"/>
+    <text x="125" y="205" font-size="46" fill="#fff">A a</text>
+    <text x="125" y="236" font-size="14" fill="#fff">Letters</text>
+    <rect x="235" y="140" width="170" height="110" rx="22" fill="#0ea5e9"/>
+    <text x="320" y="205" font-size="40" fill="#fff">c-a-t</text>
+    <text x="320" y="236" font-size="14" fill="#fff">Blend sounds</text>
+    <rect x="430" y="140" width="170" height="110" rx="22" fill="#22c55e"/>
+    <text x="515" y="205" font-size="42" fill="#fff">📖</text>
+    <text x="515" y="236" font-size="14" fill="#fff">Stories</text>
+    <rect x="40" y="268" width="170" height="96" rx="22" fill="#a855f7"/>
+    <text x="125" y="322" font-size="36" fill="#fff">🎤</text>
+    <text x="125" y="350" font-size="14" fill="#fff">Say it</text>
+    <rect x="235" y="268" width="170" height="96" rx="22" fill="#ec4899"/>
+    <text x="320" y="322" font-size="36" fill="#fff">🔍</text>
+    <text x="320" y="350" font-size="14" fill="#fff">Find the word</text>
+    <rect x="430" y="268" width="170" height="96" rx="22" fill="#eab308"/>
+    <text x="515" y="322" font-size="30" fill="#fff">EN · AF · NSO</text>
+    <text x="515" y="350" font-size="14" fill="#fff">3 languages</text>
+  </g>
+</svg>
