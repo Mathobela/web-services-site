@@ -285,6 +285,20 @@
       ]
     },
     {
+      "id": 7,
+      "title": "Read With Me",
+      "description": "A long-term project: a reading app that helps children from age 3 to Grade 7 learn to read in English, Afrikaans and Standard Sepedi. Big, spoken buttons teach letters, sounds, words and stories, and the lessons adapt quietly to each child's level. Grown-ups get profiles, progress and a recording studio for local voices. It keeps growing with new grades, languages and features.",
+      "tag": "Education",
+      "status": "Ongoing",
+      "url": "https://read-with-me.onrender.com",
+      "image": "/images/read-with-me-preview.svg",
+      "highlights": [
+        "3 languages, Little Learners to Grade 7",
+        "Spoken, big-button lessons and quizzes",
+        "Child profiles and a grown-up admin area"
+      ]
+    },
+    {
       "id": 1,
       "title": "Local Bakery",
       "description": "Business site with online ordering.",

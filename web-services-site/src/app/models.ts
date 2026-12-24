@@ -25,7 +25,7 @@ export interface Project {
   title: string;
   description: string;
   tag: string;
-  status?: 'Completed' | 'Sample';
+  status?: 'Completed' | 'Ongoing' | 'Sample';
   url?: string;
   image?: string;
   highlights?: string[];

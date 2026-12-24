@@ -192,6 +192,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .work p { margin: 0.5rem 0 0.8rem; }
 .status { font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 99px; background: var(--alt); color: var(--muted); white-space: nowrap; }
 .status-done { background: var(--accent-soft); color: #8a3f50; }
+.status-ongoing { background: #e0f2fe; color: #075985; }
 .work-highlights { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .work-highlights li { font-size: 0.8rem; background: var(--alt); padding: 0.15rem 0.6rem; border-radius: 6px; }
 .work-link { margin-top: auto; align-self: flex-start; }
